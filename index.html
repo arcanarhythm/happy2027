@@ -1,148 +1,1043 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b1009">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140905">
 <title>Счастливый 2027 — Диана</title>
 <style>
-:root{--gold:#e2bd82;--light:#f8e5c4;--muted:#dfc7a7;--wine:#a33b30;--serif:Georgia,"Times New Roman",serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:#1b1009;color:var(--light);font:15px/1.55 Arial,Helvetica,sans-serif}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.site-shell{min-height:100vh;overflow:hidden;position:relative;
- /* ЕДИНЫЙ ФОН ВСЕЙ СТРАНИЦЫ. Файл должен лежать в папке assets */
- background-image:linear-gradient(rgba(22,12,7,.28),rgba(22,12,7,.42)),url("assets/background-2027.jpg");
- background-position:center top;background-repeat:no-repeat;background-size:100% 100%}
-.container{width:min(1160px,calc(100% - 44px));margin:auto}
-.topbar{position:absolute;z-index:5;top:0;left:0;right:0;width:min(1320px,calc(100% - 56px));margin:auto;padding:23px 0;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.13em}
-.brand{font:17px var(--serif)}.nav{display:flex;gap:24px}.nav a{opacity:.9}
-.hero{min-height:790px;display:flex;align-items:center;padding:110px 0 35px}
-.hero-inner{display:flex;justify-content:flex-end}.hero-copy{width:min(500px,47%);text-align:center;padding:24px 0}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
-h1,h2,h3{font-family:var(--serif);font-weight:400}
-h1{font-size:clamp(48px,6vw,82px);line-height:.98;margin:17px 0}
-.hero-subtitle{font:italic 21px var(--serif);margin-bottom:14px}
-.hero-text{max-width:350px;margin:0 auto 27px;color:#f0ddc1;font-size:13px}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:12px 27px;border:1px solid var(--gold);border-radius:999px;color:#fff3df;background:linear-gradient(135deg,#a33b30,#76231e);box-shadow:0 5px 24px #0004;font-size:10px;letter-spacing:.09em;text-transform:uppercase;transition:.2s}
-.button:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.scroll-note{display:block;margin-top:16px;color:var(--muted);font-size:9px;letter-spacing:.18em}
-.portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:2;padding-bottom:55px}
-.portal{min-height:155px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:20px 12px;border:1px solid var(--gold);border-radius:16px 16px 34px 34px;background:linear-gradient(180deg,#27150c55,#180c07df);box-shadow:0 10px 35px #0003;transition:.2s}
-.portal:hover{transform:translateY(-4px)}.portal-number{font:16px var(--serif);color:var(--gold)}
-.portal strong{font:24px/1.08 var(--serif);font-weight:400;margin:7px 0}.portal small{font-size:9px;letter-spacing:.12em;color:var(--gold)}
-.section{padding:72px 0;position:relative}
-.section-heading{text-align:center;max-width:760px;margin:0 auto 26px}
-.ornament{display:flex;justify-content:center;color:var(--gold);margin-bottom:9px}
-.ornament:before,.ornament:after{content:"";width:70px;height:1px;background:#e2bd8277;margin:auto 15px}
-.section-heading h2{font-size:clamp(36px,5vw,55px);line-height:1.05;margin:0 0 10px}
-.section-heading p{color:#f0d9b7;font-size:13px;margin:0}
-.intro{max-width:740px;margin:0 auto 32px;text-align:center;color:#f2dfc4;font:italic 19px/1.5 var(--serif);text-shadow:0 2px 8px #0006}
-.story-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:5px 2px 13px}
-.story-track::-webkit-scrollbar{display:none}
-.story-card{min-width:0;min-height:350px;overflow:hidden;scroll-snap-align:start;border:1px solid #e2bd8280;border-radius:14px 14px 25px 25px;background:#1c0f09e8;box-shadow:0 9px 28px #0004}
-.story-image{height:205px;background:linear-gradient(135deg,#6a3a1d,#241208)}.story-image img{width:100%;height:100%;object-fit:cover}
-.story-body{padding:8px 17px 20px;text-align:center}.story-index{color:var(--gold);font:16px var(--serif)}
-.story-body h3{font-size:21px;line-height:1.1;margin:5px 0 9px}.story-body p{font-size:11px;line-height:1.55;color:#e2c9a7;margin:0}
-.slider-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:16px}
-.slider-arrow{width:35px;height:35px;border:1px solid #e2bd8280;border-radius:50%;background:#190d08bb;color:var(--light);cursor:pointer}
-.dots{display:flex;gap:8px}.dot{width:6px;height:6px;border:0;padding:0;border-radius:50%;background:#8b6b45;cursor:pointer}.dot.active{background:#ffe2ac;box-shadow:0 0 8px var(--gold)}
-.pricing{padding:65px 0 78px;background:#180c076b;border-block:1px solid #e2bd824d}
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:30px}
-.price-card{position:relative;padding:27px 22px;text-align:center;border:1px solid #e2bd8280;border-radius:15px;background:linear-gradient(145deg,#412212f0,#190c07f2);box-shadow:0 10px 32px #0003}
-.price-card.featured{border-color:var(--light);box-shadow:0 0 26px #e2bd8226}
-.price-card h3{font-size:23px;line-height:1.1;margin:0 0 9px;min-height:48px}.price-card p{font-size:11px;color:#ddc3a0;min-height:35px;margin:0 0 13px}
-.old-price{font:18px var(--serif);color:#c0a486;text-decoration:line-through}.new-price{font:35px var(--serif);color:#ffe2b2;margin-bottom:17px}
-.price-card .button{width:100%;padding-inline:10px}.ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:4px 14px;border-radius:20px;background:var(--gold);color:#2b160b;font-size:9px;letter-spacing:.1em;white-space:nowrap}
-.contact-band{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;margin-top:30px;padding:24px;border:1px solid #e2bd8280;border-radius:16px;background:#1d0f08e8}
-.contact-band h3{font-size:27px;margin:0 0 6px}.contact-band p{font-size:12px;color:#ddc3a0;margin:0}
-.contact-days{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;font-size:11px;color:#f0d9b7}
-.contact-days span:before{content:"✦";color:var(--gold);margin-right:7px}
-.contact-price{max-width:430px;margin:30px auto 0}.contact-price .price-card h3{min-height:0}
-.greeting{text-align:center;padding:85px 20px 100px;background:#180c0755}
-.greeting h2{font:italic clamp(35px,5vw,55px) var(--serif);margin:8px 0 12px}
-.greeting p{max-width:550px;margin:auto;color:#f0d9b7}.heart{margin-top:20px;color:var(--gold);font-size:25px}
-footer{text-align:center;padding:18px;color:#e0bd8d;background:#140a0699;font-size:10px;letter-spacing:.12em}
-@media(max-width:850px){.hero{min-height:700px}.hero-copy{width:50%}.story-track{grid-auto-columns:calc((100% - 18px)/2)}.price-grid{grid-template-columns:1fr;max-width:480px;margin-inline:auto}.price-card h3,.price-card p{min-height:0}}
-@media(max-width:600px){
-.container{width:calc(100% - 28px)}.topbar{width:calc(100% - 30px);padding-top:16px}.brand{font-size:13px}.nav{gap:12px;font-size:8px}.nav a:nth-child(2){display:none}
-.hero{min-height:730px;align-items:flex-end;padding:380px 0 30px}.hero-inner{justify-content:center}.hero-copy{width:100%;padding:0}
-h1{font-size:clamp(43px,13vw,64px)}.hero-subtitle{font-size:18px}.portals{gap:7px;padding-bottom:30px}
-.portal{min-height:120px;padding:10px 5px;border-radius:12px 12px 22px 22px}.portal strong{font-size:14px}.portal-number{font-size:12px}.portal small{font-size:7px;letter-spacing:.04em}
-.section{padding:53px 0}.story-track{grid-auto-columns:74%;gap:12px}.story-image{height:195px}.story-card{min-height:335px}
-.contact-band{grid-template-columns:1fr;padding:19px}.contact-days{grid-template-columns:1fr}.greeting{padding:70px 20px 78px}
+:root {
+  --bg: #140905;
+  --bg-soft: #1d0e08;
+  --gold: #e2bd82;
+  --gold-bright: #ffe3b3;
+  --light: #f8e5c4;
+  --muted: #dfc7a7;
+  --wine: #a33b30;
+  --wine-dark: #6f1f1a;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--light);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site-shell {
+  min-height: 100vh;
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(226, 189, 130, 0.08), transparent 36%),
+    radial-gradient(circle at 18% 58%, rgba(163, 59, 48, 0.12), transparent 42%),
+    linear-gradient(180deg, #140905 0%, #1b0d07 35%, #160a06 70%, #120704 100%);
+}
+
+.container {
+  width: min(1160px, calc(100% - 44px));
+  margin: 0 auto;
+}
+
+/* ВЕРХНИЙ ЭКРАН С ПОРТРЕТОМ (ПРАВИЛЬНЫЕ ПРОПОРЦИИ БЕЗ РАСТЯГИВАНИЯ) */
+.hero-stage {
+  position: relative;
+  background-color: #140905;
+  background-image:
+    linear-gradient(90deg, rgba(16, 7, 4, 0.10) 0%, rgba(16, 7, 4, 0.25) 45%, rgba(16, 7, 4, 0.78) 72%, rgba(16, 7, 4, 0.88) 100%),
+    linear-gradient(180deg, rgba(16, 7, 4, 0.55) 0%, rgba(16, 7, 4, 0.05) 22%, rgba(16, 7, 4, 0.15) 68%, #140905 100%),
+    url("assets/background-2027.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Фокус на портрете в верхней левой части кадра */
+  background-position: 22% 8%;
+}
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  width: min(1240px, calc(100% - 44px));
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.brand {
+  font: 17px var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  opacity: 0.92;
+  transition: color 0.2s, opacity 0.2s;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.nav a:hover {
+  color: var(--gold-bright);
+  opacity: 1;
+}
+
+.hero {
+  min-height: clamp(620px, 84vh, 840px);
+  display: flex;
+  align-items: center;
+  padding: 24px 0 44px;
+}
+
+.hero-inner {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.hero-copy {
+  width: min(500px, 48%);
+  text-align: center;
+  padding: 28px 24px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at center, rgba(20, 9, 5, 0.62) 0%, rgba(20, 9, 5, 0) 78%);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+h1 {
+  font-size: clamp(46px, 5.6vw, 78px);
+  line-height: 0.98;
+  margin: 16px 0;
+  color: #fff3de;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.hero-subtitle {
+  font: italic 21px/1.3 var(--serif);
+  color: var(--gold-bright);
+  margin-bottom: 14px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.hero-text {
+  max-width: 360px;
+  margin: 0 auto 26px;
+  color: #f3e2c7;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 28px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: #fff4e2;
+  background: linear-gradient(135deg, var(--wine), var(--wine-dark));
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 195, 0.25);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 30px rgba(163, 59, 48, 0.45);
+}
+
+.scroll-note {
+  display: block;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* ТРИ ОКОШКА ПРОЕКТОВ */
+.portals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 3;
+  padding-bottom: 48px;
+}
+
+.portal {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid rgba(226, 189, 130, 0.65);
+  border-radius: 16px 16px 32px 32px;
+  background: linear-gradient(180deg, rgba(39, 21, 12, 0.72), rgba(20, 10, 6, 0.92));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.portal:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-bright);
+}
+
+.portal-number {
+  font: 15px var(--serif);
+  color: var(--gold);
+}
+
+.portal strong {
+  font: 23px/1.12 var(--serif);
+  font-weight: 400;
+  margin: 8px 0;
+  color: #fff3de;
+}
+
+.portal small {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+/* ОСНОВНЫЕ СЕКЦИИ */
+.section {
+  padding: 68px 0;
+  position: relative;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+
+.ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 189, 130, 0.65), transparent);
+  margin: 0 14px;
+}
+
+.section-heading h2 {
+  font-size: clamp(34px, 4.8vw, 54px);
+  line-height: 1.06;
+  margin: 0 0 10px;
+  color: #fff2dc;
+}
+
+.section-heading p {
+  color: #f0d9b7;
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 auto 32px;
+  text-align: center;
+  color: #f2dfc4;
+  font: italic 19px/1.5 var(--serif);
+}
+
+/* СЛАЙДЕР КАРТОЧЕК */
+.story-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 54px) / 4);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 2px 14px;
+}
+
+.story-track::-webkit-scrollbar {
+  display: none;
+}
+
+.story-card {
+  min-width: 0;
+  min-height: 355px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: 1px solid rgba(226, 189, 130, 0.45);
+  border-radius: 14px 14px 26px 26px;
+  background: linear-gradient(180deg, #24130b 0%, #180c07 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+}
+
+.story-image {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(226, 189, 130, 0.25), transparent 65%),
+    linear-gradient(145deg, #5e261b 0%, #2a130b 55%, #180b06 100%);
+}
+
+.story-image::after {
+  content: "✦";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: rgba(226, 189, 130, 0.35);
+  pointer-events: none;
+}
+
+.story-image.has-img::after {
+  display: none;
+}
+
+.story-image img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-body {
+  padding: 14px 16px 20px;
+  text-align: center;
+  flex: 1;
+}
+
+.story-index {
+  color: var(--gold);
+  font: 15px var(--serif);
+}
+
+.story-body h3 {
+  font-size: 20px;
+  line-height: 1.15;
+  margin: 5px 0 9px;
+  color: #fff2dc;
+}
+
+.story-body p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #e2c9a7;
+  margin: 0;
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.slider-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(226, 189, 130, 0.55);
+  border-radius: 50%;
+  background: #1b0d08;
+  color: var(--light);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.slider-arrow:hover {
+  background: #2f170e;
+  border-color: var(--gold-bright);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #7b5d3b;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.dot.active {
+  background: var(--gold-bright);
+  transform: scale(1.25);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+/* ТАРИФЫ */
+.pricing {
+  padding: 68px 0 76px;
+  background: linear-gradient(180deg, rgba(28, 14, 8, 0.75), rgba(18, 9, 5, 0.9));
+  border-block: 1px solid rgba(226, 189, 130, 0.28);
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.price-card {
+  position: relative;
+  padding: 30px 22px 26px;
+  text-align: center;
+  border: 1px solid rgba(226, 189, 130, 0.5);
+  border-radius: 18px;
+  background: linear-gradient(155deg, #3c1e11 0%, #190c07 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-card.featured {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 32px rgba(226, 189, 130, 0.18);
+}
+
+.price-card h3 {
+  font-size: 23px;
+  line-height: 1.15;
+  margin: 0 0 9px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-card p {
+  font-size: 12px;
+  color: #ddc3a0;
+  min-height: 36px;
+  margin: 0 0 14px;
+}
+
+.old-price {
+  font: 17px var(--serif);
+  color: #b89b7c;
+  text-decoration: line-through;
+}
+
+.new-price {
+  font: 35px var(--serif);
+  color: var(--gold-bright);
+  margin: 2px 0 18px;
+}
+
+.price-card .button {
+  width: 100%;
+  padding-inline: 12px;
+}
+
+.ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 15px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: #241208;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* КОНТАКТ */
+.contact-band {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 24px;
+  align-items: center;
+  margin-top: 30px;
+  padding: 24px 26px;
+  border: 1px solid rgba(226, 189, 130, 0.45);
+  border-radius: 18px;
+  background: #1d0f08;
+}
+
+.contact-band h3 {
+  font-size: 26px;
+  margin: 0 0 6px;
+  color: #fff2dc;
+}
+
+.contact-band p {
+  font-size: 12.5px;
+  color: #ddc3a0;
+  margin: 0;
+}
+
+.contact-days {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 16px;
+  font-size: 12px;
+  color: #f0d9b7;
+}
+
+.contact-days span::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 7px;
+}
+
+.contact-price {
+  max-width: 430px;
+  margin: 30px auto 0;
+}
+
+.contact-price .price-card h3 {
+  min-height: 0;
+}
+
+/* ФИНАЛЬНЫЙ БЛОК С НИЖНЕЙ ЧАСТЬЮ ФОТО (СВЕЧИ И ПОДАРКИ) */
+.greeting {
+  position: relative;
+  text-align: center;
+  padding: 90px 20px 115px;
+  background-color: #140905;
+  background-image:
+    linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.55) 45%, rgba(20, 9, 5, 0.72) 100%),
+    url("assets/background-2027.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center 94%;
+}
+
+.greeting h2 {
+  font: italic clamp(34px, 5vw, 54px)/1.1 var(--serif);
+  margin: 10px 0 14px;
+  color: #fff3de;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
+}
+
+.greeting p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #f3dfc2;
+  font-size: 15px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.heart {
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: 24px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  color: #cfa978;
+  background: #0f0603;
+  border-top: 1px solid rgba(226, 189, 130, 0.15);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+/* ПЛАНШЕТЫ И НЕБОЛЬШИЕ НОУТБУКИ */
+@media (max-width: 960px) {
+  .hero-stage {
+    background-position: 18% 8%;
+  }
+  .hero-copy {
+    width: 54%;
+  }
+  .story-track {
+    grid-auto-columns: calc((100% - 18px) / 2);
+  }
+  .price-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin-inline: auto;
+  }
+  .price-card h3,
+  .price-card p {
+    min-height: 0;
+  }
+}
+
+/* СМАРТФОНЫ */
+@media (max-width: 640px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .topbar {
+    width: calc(100% - 28px);
+    padding: max(14px, env(safe-area-inset-top)) 0 10px;
+  }
+
+  .brand {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .nav {
+    gap: 12px;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+
+  /* На телефоне портрет сверху по центру, текст и кнопка аккуратно внизу */
+  .hero-stage {
+    background-image:
+      linear-gradient(180deg, rgba(16, 7, 4, 0.58) 0%, rgba(16, 7, 4, 0.04) 24%, rgba(16, 7, 4, 0.12) 48%, rgba(20, 9, 5, 0.92) 74%, #140905 100%),
+      url("assets/background-2027.jpg");
+    background-size: 145% auto;
+    background-position: center 4%;
+  }
+
+  .hero {
+    min-height: calc(100svh - 46px);
+    align-items: flex-end;
+    padding: 44svh 0 24px;
+  }
+
+  .hero-inner {
+    justify-content: center;
+  }
+
+  .hero-copy {
+    width: 100%;
+    padding: 0;
+    background: none;
+  }
+
+  h1 {
+    font-size: clamp(38px, 11.5vw, 54px);
+    margin: 10px 0;
+  }
+
+  .hero-subtitle {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .hero-text {
+    font-size: 12.5px;
+    margin-bottom: 18px;
+    max-width: 310px;
+  }
+
+  .button {
+    width: 100%;
+    max-width: 300px;
+    min-height: 46px;
+  }
+
+  .scroll-note {
+    margin-top: 12px;
+  }
+
+  .portals {
+    gap: 8px;
+    padding-bottom: 28px;
+  }
+
+  .portal {
+    min-height: 112px;
+    padding: 12px 6px;
+    border-radius: 12px 12px 22px 22px;
+  }
+
+  .portal strong {
+    font-size: 14px;
+    margin: 5px 0;
+  }
+
+  .portal-number {
+    font-size: 12px;
+  }
+
+  .portal small {
+    font-size: 7.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .intro {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .story-track {
+    grid-auto-columns: 78%;
+    gap: 12px;
+  }
+
+  .story-image {
+    height: 185px;
+  }
+
+  .story-card {
+    min-height: 325px;
+  }
+
+  .contact-band {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .contact-days {
+    grid-template-columns: 1fr;
+  }
+
+  .greeting {
+    padding: 64px 20px 84px;
+    background-size: 150% auto;
+    background-position: center bottom;
+  }
 }
 </style>
 </head>
 <body>
 <div class="site-shell" id="top">
-<header class="topbar"><a class="brand" href="#top">✦ DIANA SHIKHOVA</a><nav class="nav"><a href="#projects">Проекты</a><a href="#contact">Контакт</a><a href="#prices">Стоимость</a></nav></header>
-<main>
-<section class="hero"><div class="container hero-inner"><div class="hero-copy">
-<div class="eyebrow">Новогодний магический портал</div><h1>ТВОЙ<br>СЧАСТЛИВЫЙ<br>2027</h1>
-<div class="hero-subtitle">Год, в котором ты выбираешь себя</div>
-<p class="hero-text">Отпусти старое. Верни себе силу. Открой новые сценарии любви и жизни.</p>
-<a class="button" href="#projects">Схватить удачу 2027 ✦</a><span class="scroll-note">Прокрути вниз</span>
-</div></div></section>
+  <div class="hero-stage">
+    <header class="topbar">
+      <a class="brand" href="#top">✦ DIANA SHIKHOVA</a>
+      <nav class="nav">
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакт</a>
+        <a href="#prices">Стоимость</a>
+      </nav>
+    </header>
 
-<div class="container portals" id="projects">
-<a class="portal" href="#happy"><span class="portal-number">01</span><strong>СЧАСТЛИВЫЙ<br>2027</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
-<a class="portal" href="#love"><span class="portal-number">02</span><strong>КОД<br>ЛЮБВИ</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
-<a class="portal" href="#contact"><span class="portal-number">03</span><strong>КОНТАКТ</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Новогодний магический портал</div>
+          <h1>ТВОЙ<br>СЧАСТЛИВЫЙ<br>2027</h1>
+          <div class="hero-subtitle">Год, в котором ты выбираешь себя</div>
+          <p class="hero-text">Отпусти старое. Верни себе силу. Открой новые сценарии любви и жизни.</p>
+          <a class="button" href="#projects">Схватить удачу 2027 ✦</a>
+          <span class="scroll-note">Прокрути вниз</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container portals" id="projects">
+      <a class="portal" href="#happy">
+        <span class="portal-number">01</span>
+        <strong>СЧАСТЛИВЫЙ<br>2027</strong>
+        <small>ОТКРЫТЬ ПРОЕКТ →</small>
+      </a>
+      <a class="portal" href="#love">
+        <span class="portal-number">02</span>
+        <strong>КОД<br>ЛЮБВИ</strong>
+        <small>ОТКРЫТЬ ПРОЕКТ →</small>
+      </a>
+      <a class="portal" href="#contact">
+        <span class="portal-number">03</span>
+        <strong>КОНТАКТ</strong>
+        <small>ОТКРЫТЬ ПРОЕКТ →</small>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" id="happy">
+      <div class="container">
+        <div class="section-heading">
+          <div class="ornament">✦</div>
+          <h2>СЧАСТЛИВЫЙ 2027</h2>
+          <p>Оставь прошлое. Выбери счастье. Войди в новый год с силой и намерением.</p>
+        </div>
+        <p class="intro">Создай пространство для нового: освободи себя от груза прошлого, настройся на желаемое и вспомни о собственной силе.</p>
+        <div class="story-track" id="happy-track">
+          <article class="story-card">
+            <div class="story-image"><img src="assets/05.jpg" alt="Завершение года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/06.jpg" alt="Настройка на счастливый год" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-аффирмация для внутреннего настроя на счастливый 2027.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/07.jpg" alt="Настройка на Силу и Волю" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">03</span><h3>Настройка на Силу и Волю</h3><p>Медитация на архетип Силы, внутреннюю опору и способность выбирать свой путь.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/08.jpg" alt="Энергии 2027 года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">04</span><h3>Энергии 2027 года</h3><p>Медитация соединения с архетипом Силы и энергиями нового года.</p></div>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" data-track="happy-track" data-dir="-1" aria-label="Назад">←</button>
+          <div class="dots" data-dots="happy-track"></div>
+          <button class="slider-arrow" data-track="happy-track" data-dir="1" aria-label="Вперёд">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="love">
+      <div class="container">
+        <div class="section-heading">
+          <div class="ornament">♡</div>
+          <h2>КОД ЛЮБВИ</h2>
+          <p>Раскрой сценарии любви и открой новые возможности в отношениях.</p>
+        </div>
+        <p class="intro">Три направления, которые помогут по-новому взглянуть на свои чувства, отношения и собственные сценарии любви.</p>
+        <div class="story-track" id="love-track">
+          <article class="story-card">
+            <div class="story-image"><img src="assets/09.jpg" alt="Антилюбовь" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Исследуй сценарии боли, зависимости и повторяющихся отношений.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/10.jpg" alt="Оковы сердца" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Посмотри, что удерживает сердце в прошлом и мешает двигаться дальше.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/11.jpg" alt="Коробочка любви" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Практики и идеи для того, чтобы открываться любви и новым чувствам.</p></div>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" data-track="love-track" data-dir="-1" aria-label="Назад">←</button>
+          <div class="dots" data-dots="love-track"></div>
+          <button class="slider-arrow" data-track="love-track" data-dir="1" aria-label="Вперёд">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="prices">
+      <div class="container">
+        <div class="section-heading">
+          <div class="ornament">✦</div>
+          <h2>ВЫБЕРИ СВОЙ ПУТЬ</h2>
+          <p>Три возможности войти в новый год.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <div>
+              <h3>СЧАСТЛИВЫЙ 2027</h3>
+              <p>Четыре практики для нового начала.</p>
+            </div>
+            <div>
+              <div class="old-price">50 000 ₸</div>
+              <div class="new-price">5 000 ₸</div>
+              <a class="button" href="#buy-happy">Забрать свой 2027</a>
+            </div>
+          </article>
+          <article class="price-card">
+            <div>
+              <h3>КОД ЛЮБВИ</h3>
+              <p>Три продукта о любви и отношениях.</p>
+            </div>
+            <div>
+              <div class="old-price">50 000 ₸</div>
+              <div class="new-price">5 000 ₸</div>
+              <a class="button" href="#buy-love">Открыть код любви</a>
+            </div>
+          </article>
+          <article class="price-card featured">
+            <span class="ribbon">Комплект</span>
+            <div>
+              <h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3>
+              <p>Оба направления в одном комплекте.</p>
+            </div>
+            <div>
+              <div class="old-price">50 000 ₸</div>
+              <div class="new-price">5 000 ₸</div>
+              <a class="button" href="#buy-bundle">Забрать всё ✦</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="ornament">✧</div>
+          <h2>КОНТАКТ</h2>
+          <p>Вернись в тело. Пробуди желание. Ощути свою силу.</p>
+        </div>
+        <p class="intro">Пять дней, чтобы восстановить связь с собой, разрешить себе хотеть, чувствовать и действовать из собственной силы.</p>
+        <div class="story-track" id="contact-track">
+          <article class="story-card">
+            <div class="story-image"><img src="assets/12.jpg" alt="Контакт с телом" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">01</span><h3>Контакт с телом</h3><p>Вернуть чувствование, расслабиться, выйти из головы и наладить связь с собой.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/13.jpg" alt="Контакт с желанием" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">02</span><h3>Контакт с желанием</h3><p>Разрешить себе хотеть. Включение Венеры через тело, пробуждение удовольствия.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/14.jpg" alt="Контакт с Тенью" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">03</span><h3>Контакт с Тенью</h3><p>Встретиться с Лилит, прикоснуться к себе. Письмо Тени.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/15.jpg" alt="Контакт с сексуальной энергией" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">04</span><h3>Контакт с сексуальной энергией</h3><p>Вернуть силу таза, страсть и желание творить. Активация сакральной чакры.</p></div>
+          </article>
+          <article class="story-card">
+            <div class="story-image"><img src="assets/16.jpg" alt="Контакт с Силой" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+            <div class="story-body"><span class="story-index">05</span><h3>Контакт с Силой</h3><p>Практика для Асцендента и фиксация нового состояния.</p></div>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" data-track="contact-track" data-dir="-1" aria-label="Назад">←</button>
+          <div class="dots" data-dots="contact-track"></div>
+          <button class="slider-arrow" data-track="contact-track" data-dir="1" aria-label="Вперёд">→</button>
+        </div>
+        <div class="contact-band">
+          <div>
+            <h3>ПРОГРАММА «КОНТАКТ»</h3>
+            <p>Пять дней возвращения к телу, желаниям и собственной силе.</p>
+          </div>
+          <div class="contact-days">
+            <span>День 1 — Тело</span>
+            <span>День 2 — Желание</span>
+            <span>День 3 — Тень</span>
+            <span>День 4 — Сексуальная энергия</span>
+            <span>День 5 — Сила</span>
+          </div>
+        </div>
+        <div class="contact-price">
+          <article class="price-card featured">
+            <h3>ПРОГРАММА «КОНТАКТ»</h3>
+            <p>Пять дней возвращения к себе.</p>
+            <div class="old-price">50 000 ₸</div>
+            <div class="new-price">5 000 ₸</div>
+            <a class="button" href="#buy-contact">РАСКРЫТЬ КОНТАКТ ✦</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="greeting">
+      <div class="eyebrow">С теплом, Диана</div>
+      <h2>С Новым 2027 годом!</h2>
+      <p>Пусть этот год станет годом твоей силы, любви, радости и исполнения желаний.</p>
+      <div class="heart">♡</div>
+    </section>
+  </main>
+
+  <footer>© DIANA SHIKHOVA · 2027</footer>
 </div>
 
-<section class="section" id="happy"><div class="container">
-<div class="section-heading"><div class="ornament">✦</div><h2>СЧАСТЛИВЫЙ 2027</h2><p>Оставь прошлое. Выбери счастье. Войди в новый год с силой и намерением.</p></div>
-<p class="intro">Создай пространство для нового: освободи себя от груза прошлого, настройся на желаемое и вспомни о собственной силе.</p>
-<div class="story-track" id="happy-track">
-<article class="story-card"><div class="story-image"><img src="assets/05.jpg" alt="Фото практики 01"></div><div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/06.jpg" alt="Фото практики 02"></div><div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-аффирмация для внутреннего настроя на счастливый 2027.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/07.jpg" alt="Фото практики 03"></div><div class="story-body"><span class="story-index">03</span><h3>Настройка на Силу и Волю</h3><p>Медитация на архетип Силы, внутреннюю опору и способность выбирать свой путь.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/08.jpg" alt="Фото практики 04"></div><div class="story-body"><span class="story-index">04</span><h3>Энергии 2027 года</h3><p>Медитация соединения с архетипом Силы и энергиями нового года.</p></div></article>
-</div><div class="slider-controls"><button class="slider-arrow" data-track="happy-track" data-dir="-1" aria-label="Назад">←</button><div class="dots" data-dots="happy-track"></div><button class="slider-arrow" data-track="happy-track" data-dir="1" aria-label="Вперёд">→</button></div>
-</div></section>
-
-<section class="section" id="love"><div class="container">
-<div class="section-heading"><div class="ornament">♡</div><h2>КОД ЛЮБВИ</h2><p>Раскрой сценарии любви и открой новые возможности в отношениях.</p></div>
-<p class="intro">Три направления, которые помогут по-новому взглянуть на свои чувства, отношения и собственные сценарии любви.</p>
-<div class="story-track" id="love-track">
-<article class="story-card"><div class="story-image"><img src="assets/09.jpg" alt="Фото продукта 01"></div><div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Исследуй сценарии боли, зависимости и повторяющихся отношений.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/10.jpg" alt="Фото продукта 02"></div><div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Посмотри, что удерживает сердце в прошлом и мешает двигаться дальше.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/11.jpg" alt="Фото продукта 03"></div><div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Практики и идеи для того, чтобы открываться любви и новым чувствам.</p></div></article>
-</div><div class="slider-controls"><button class="slider-arrow" data-track="love-track" data-dir="-1" aria-label="Назад">←</button><div class="dots" data-dots="love-track"></div><button class="slider-arrow" data-track="love-track" data-dir="1" aria-label="Вперёд">→</button></div>
-</div></section>
-
-<section class="pricing" id="prices"><div class="container">
-<div class="section-heading"><div class="ornament">✦</div><h2>ВЫБЕРИ СВОЙ ПУТЬ</h2><p>Три возможности войти в новый год.</p></div>
-<div class="price-grid">
-<article class="price-card"><h3>СЧАСТЛИВЫЙ 2027</h3><p>Четыре практики для нового начала.</p><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-happy">Забрать свой 2027</a></article>
-<article class="price-card"><h3>КОД ЛЮБВИ</h3><p>Три продукта о любви и отношениях.</p><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-love">Открыть код любви</a></article>
-<article class="price-card featured"><span class="ribbon">Комплект</span><h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3><p>Оба направления в одном комплекте.</p><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-bundle">Забрать всё ✦</a></article>
-</div></div></section>
-
-<section class="section" id="contact"><div class="container">
-<div class="section-heading"><div class="ornament">✧</div><h2>КОНТАКТ</h2><p>Вернись в тело. Пробуди желание. Ощути свою силу.</p></div>
-<p class="intro">Пять дней, чтобы восстановить связь с собой, разрешить себе хотеть, чувствовать и действовать из собственной силы.</p>
-<div class="story-track" id="contact-track">
-<article class="story-card"><div class="story-image"><img src="assets/12.jpg" alt="Фото контакта 01"></div><div class="story-body"><span class="story-index">01</span><h3>Контакт с телом</h3><p>Вернуть чувствование, расслабиться, выйти из головы и наладить связь с собой.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/13.jpg" alt="Фото контакта 02"></div><div class="story-body"><span class="story-index">02</span><h3>Контакт с желанием</h3><p>Разрешить себе хотеть. Включение Венеры через тело, пробуждение удовольствия.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/14.jpg" alt="Фото контакта 03"></div><div class="story-body"><span class="story-index">03</span><h3>Контакт с Тенью</h3><p>Встретиться с Лилит, прикоснуться к себе. Письмо Тени.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/15.jpg" alt="Фото контакта 04"></div><div class="story-body"><span class="story-index">04</span><h3>Контакт с сексуальной энергией</h3><p>Вернуть силу таза, страсть и желание творить. Активация сакральной чакры.</p></div></article>
-<article class="story-card"><div class="story-image"><img src="assets/16.jpg" alt="Фото контакта 05"></div><div class="story-body"><span class="story-index">05</span><h3>Контакт с Силой</h3><p>Практика для Асцендента и фиксация нового состояния.</p></div></article>
-</div><div class="slider-controls"><button class="slider-arrow" data-track="contact-track" data-dir="-1" aria-label="Назад">←</button><div class="dots" data-dots="contact-track"></div><button class="slider-arrow" data-track="contact-track" data-dir="1" aria-label="Вперёд">→</button></div>
-<div class="contact-band"><div><h3>ПРОГРАММА «КОНТАКТ»</h3><p>Пять дней возвращения к телу, желаниям и собственной силе.</p></div><div class="contact-days"><span>День 1 — Тело</span><span>День 2 — Желание</span><span>День 3 — Тень</span><span>День 4 — Сексуальная энергия</span><span>День 5 — Сила</span></div></div>
-<div class="contact-price"><article class="price-card featured"><h3>ПРОГРАММА «КОНТАКТ»</h3><p>Пять дней возвращения к себе.</p><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-contact">РАСКРЫТЬ КОНТАКТ ✦</a></article></div>
-</div></section>
-
-<section class="greeting"><div class="eyebrow">С теплом, Диана</div><h2>С Новым 2027 годом!</h2><p>Пусть этот год станет годом твоей силы, любви, радости и исполнения желаний.</p><div class="heart">♡</div></section>
-</main><footer>© DIANA SHIKHOVA · 2027</footer>
-</div>
 <script>
-document.querySelectorAll(".story-track").forEach(track=>{
- const dotsWrap=document.querySelector(`[data-dots="${track.id}"]`),cards=[...track.children];
- cards.forEach((card,index)=>{const dot=document.createElement("button");dot.className="dot"+(index===0?" active":"");dot.setAttribute("aria-label",`Перейти к карточке ${index+1}`);dot.addEventListener("click",()=>card.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"}));dotsWrap.appendChild(dot)});
- const update=()=>{const center=track.scrollLeft+track.clientWidth/2;let active=0,best=Infinity;cards.forEach((card,i)=>{const d=Math.abs(center-(card.offsetLeft+card.offsetWidth/2));if(d<best){best=d;active=i}});[...dotsWrap.children].forEach((dot,i)=>dot.classList.toggle("active",i===active))};
- track.addEventListener("scroll",()=>requestAnimationFrame(update),{passive:true});update();
+document.querySelectorAll(".story-track").forEach(track => {
+  const dotsWrap = document.querySelector(`[data-dots="${track.id}"]`);
+  const cards = [...track.children];
+  cards.forEach((card, index) => {
+    const dot = document.createElement("button");
+    dot.className = "dot" + (index === 0 ? " active" : "");
+    dot.setAttribute("aria-label", `Перейти к карточке ${index + 1}`);
+    dot.addEventListener("click", () => card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" }));
+    dotsWrap.appendChild(dot);
+  });
+  const update = () => {
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let active = 0, best = Infinity;
+    cards.forEach((card, i) => {
+      const d = Math.abs(center - (card.offsetLeft + card.offsetWidth / 2));
+      if (d < best) { best = d; active = i; }
+    });
+    [...dotsWrap.children].forEach((dot, i) => dot.classList.toggle("active", i === active));
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  update();
 });
-document.querySelectorAll(".slider-arrow").forEach(button=>button.addEventListener("click",()=>{const track=document.getElementById(button.dataset.track),card=track.querySelector(".story-card"),gap=parseFloat(getComputedStyle(track).columnGap)||0;track.scrollBy({left:Number(button.dataset.dir)*(card.getBoundingClientRect().width+gap),behavior:"smooth"})}));
+
+document.querySelectorAll(".slider-arrow").forEach(button => {
+  button.addEventListener("click", () => {
+    const track = document.getElementById(button.dataset.track);
+    const card = track.querySelector(".story-card");
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    track.scrollBy({ left: Number(button.dataset.dir) * (card.getBoundingClientRect().width + gap), behavior: "smooth" });
+  });
+});
 </script>
-</body></html>
+</body>
+</html>
