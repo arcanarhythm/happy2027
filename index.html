@@ -8,7 +8,6 @@
 <style>
 :root {
   --bg: #140905;
-  --bg-soft: #1d0e08;
   --gold: #e2bd82;
   --gold-bright: #ffe3b3;
   --light: #f8e5c4;
@@ -56,29 +55,37 @@ img {
 .site-shell {
   min-height: 100vh;
   position: relative;
-  background:
-    radial-gradient(circle at 82% 28%, rgba(226, 189, 130, 0.08), transparent 36%),
-    radial-gradient(circle at 18% 58%, rgba(163, 59, 48, 0.12), transparent 42%),
-    linear-gradient(180deg, #140905 0%, #1b0d07 35%, #160a06 70%, #120704 100%);
+  background: var(--bg);
 }
 
 .container {
   width: min(1160px, calc(100% - 44px));
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
-/* ВЕРХНИЙ ЭКРАН С ПОРТРЕТОМ (ПРАВИЛЬНЫЕ ПРОПОРЦИИ БЕЗ РАСТЯГИВАНИЯ) */
-.hero-stage {
+/* 1. НАЧАЛЬНЫЙ БЛОК (bg1.jpeg) */
+.zone-hero {
   position: relative;
   background-color: #140905;
   background-image:
-    linear-gradient(90deg, rgba(16, 7, 4, 0.10) 0%, rgba(16, 7, 4, 0.25) 45%, rgba(16, 7, 4, 0.78) 72%, rgba(16, 7, 4, 0.88) 100%),
-    linear-gradient(180deg, rgba(16, 7, 4, 0.55) 0%, rgba(16, 7, 4, 0.05) 22%, rgba(16, 7, 4, 0.15) 68%, #140905 100%),
-    url("assets/background-2027.jpg");
+    linear-gradient(90deg, rgba(16, 7, 4, 0.14) 0%, rgba(16, 7, 4, 0.28) 46%, rgba(16, 7, 4, 0.80) 74%, rgba(16, 7, 4, 0.90) 100%),
+    linear-gradient(180deg, rgba(14, 7, 4, 0.62) 0%, rgba(14, 7, 4, 0.08) 22%, rgba(14, 7, 4, 0.22) 68%, rgba(20, 9, 5, 0.88) 90%, #140905 100%),
+    url("assets/bg1.jpeg");
   background-repeat: no-repeat;
   background-size: cover;
-  /* Фокус на портрете в верхней левой части кадра */
   background-position: 22% 8%;
+}
+
+.zone-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 140px;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 9, 5, 0.72) 58%, #140905 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .topbar {
@@ -99,7 +106,7 @@ img {
   font: 17px var(--serif);
   letter-spacing: 0.08em;
   color: var(--gold-bright);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .nav {
@@ -110,7 +117,7 @@ img {
 .nav a {
   opacity: 0.92;
   transition: color 0.2s, opacity 0.2s;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .nav a:hover {
@@ -123,6 +130,8 @@ img {
   display: flex;
   align-items: center;
   padding: 24px 0 44px;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-inner {
@@ -136,7 +145,7 @@ img {
   text-align: center;
   padding: 28px 24px;
   border-radius: 24px;
-  background: radial-gradient(ellipse at center, rgba(20, 9, 5, 0.62) 0%, rgba(20, 9, 5, 0) 78%);
+  background: radial-gradient(ellipse at center, rgba(20, 9, 5, 0.65) 0%, rgba(20, 9, 5, 0) 78%);
 }
 
 .eyebrow {
@@ -144,7 +153,7 @@ img {
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 h1, h2, h3 {
@@ -157,7 +166,7 @@ h1 {
   line-height: 0.98;
   margin: 16px 0;
   color: #fff3de;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
 }
 
 .hero-subtitle {
@@ -208,7 +217,7 @@ h1 {
   font-size: 9px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 /* ТРИ ОКОШКА ПРОЕКТОВ */
@@ -218,7 +227,7 @@ h1 {
   gap: 16px;
   position: relative;
   z-index: 3;
-  padding-bottom: 48px;
+  padding-bottom: 56px;
 }
 
 .portal {
@@ -231,10 +240,10 @@ h1 {
   padding: 20px 14px;
   border: 1px solid rgba(226, 189, 130, 0.65);
   border-radius: 16px 16px 32px 32px;
-  background: linear-gradient(180deg, rgba(39, 21, 12, 0.72), rgba(20, 10, 6, 0.92));
+  background: linear-gradient(180deg, rgba(39, 21, 12, 0.76), rgba(20, 10, 6, 0.94));
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   transition: transform 0.22s ease, border-color 0.22s ease;
 }
 
@@ -261,10 +270,65 @@ h1 {
   color: var(--gold);
 }
 
+/* 2. СЧАСТЛИВЫЙ 2027 + КОД ЛЮБВИ + ЦЕНЫ (bg2.jpeg) */
+.zone-mid {
+  position: relative;
+  background-color: #140905;
+  background-image:
+    linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.68) 10%, rgba(20, 9, 5, 0.44) 50%, rgba(20, 9, 5, 0.72) 90%, #140905 100%),
+    url("assets/bg2.jpeg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+}
+
+.zone-mid::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 130px;
+  background: linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.65) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.zone-mid::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 150px;
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 9, 5, 0.78) 62%, #140905 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. КОНТАКТ + ЦЕНЫ КОНТАКТА + ПОЗДРАВЛЕНИЕ + ФУТЕР (bg3.jpeg) */
+.zone-end {
+  position: relative;
+  background-color: #140905;
+  background-image:
+    linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.72) 12%, rgba(20, 9, 5, 0.46) 56%, rgba(20, 9, 5, 0.62) 100%),
+    url("assets/bg3.jpeg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.zone-end::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 130px;
+  background: linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.65) 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* ОСНОВНЫЕ СЕКЦИИ */
 .section {
-  padding: 68px 0;
+  padding: 72px 0;
   position: relative;
+  z-index: 2;
 }
 
 .section-heading {
@@ -287,7 +351,7 @@ h1 {
   content: "";
   width: 68px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(226, 189, 130, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(226, 189, 130, 0.7), transparent);
   margin: 0 14px;
 }
 
@@ -296,12 +360,14 @@ h1 {
   line-height: 1.06;
   margin: 0 0 10px;
   color: #fff2dc;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
 }
 
 .section-heading p {
   color: #f0d9b7;
   font-size: 13.5px;
   margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 
 .intro {
@@ -310,6 +376,7 @@ h1 {
   text-align: center;
   color: #f2dfc4;
   font: italic 19px/1.5 var(--serif);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 /* СЛАЙДЕР КАРТОЧЕК */
@@ -333,10 +400,10 @@ h1 {
   min-height: 355px;
   overflow: hidden;
   scroll-snap-align: start;
-  border: 1px solid rgba(226, 189, 130, 0.45);
+  border: 1px solid rgba(226, 189, 130, 0.5);
   border-radius: 14px 14px 26px 26px;
-  background: linear-gradient(180deg, #24130b 0%, #180c07 100%);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  background: linear-gradient(180deg, rgba(36, 19, 11, 0.92) 0%, rgba(20, 10, 6, 0.96) 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
 }
@@ -412,7 +479,7 @@ h1 {
   height: 36px;
   border: 1px solid rgba(226, 189, 130, 0.55);
   border-radius: 50%;
-  background: #1b0d08;
+  background: rgba(27, 13, 8, 0.88);
   color: var(--light);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -447,9 +514,9 @@ h1 {
 
 /* ТАРИФЫ */
 .pricing {
-  padding: 68px 0 76px;
-  background: linear-gradient(180deg, rgba(28, 14, 8, 0.75), rgba(18, 9, 5, 0.9));
-  border-block: 1px solid rgba(226, 189, 130, 0.28);
+  padding: 64px 0 82px;
+  position: relative;
+  z-index: 2;
 }
 
 .price-grid {
@@ -463,10 +530,10 @@ h1 {
   position: relative;
   padding: 30px 22px 26px;
   text-align: center;
-  border: 1px solid rgba(226, 189, 130, 0.5);
+  border: 1px solid rgba(226, 189, 130, 0.52);
   border-radius: 18px;
-  background: linear-gradient(155deg, #3c1e11 0%, #190c07 100%);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(155deg, rgba(60, 30, 17, 0.92) 0%, rgba(25, 12, 7, 0.95) 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -474,7 +541,7 @@ h1 {
 
 .price-card.featured {
   border-color: var(--gold-bright);
-  box-shadow: 0 0 32px rgba(226, 189, 130, 0.18);
+  box-shadow: 0 0 32px rgba(226, 189, 130, 0.2);
 }
 
 .price-card h3 {
@@ -535,9 +602,9 @@ h1 {
   align-items: center;
   margin-top: 30px;
   padding: 24px 26px;
-  border: 1px solid rgba(226, 189, 130, 0.45);
+  border: 1px solid rgba(226, 189, 130, 0.48);
   border-radius: 18px;
-  background: #1d0f08;
+  background: rgba(29, 15, 8, 0.9);
 }
 
 .contact-band h3 {
@@ -575,25 +642,20 @@ h1 {
   min-height: 0;
 }
 
-/* ФИНАЛЬНЫЙ БЛОК С НИЖНЕЙ ЧАСТЬЮ ФОТО (СВЕЧИ И ПОДАРКИ) */
+/* ФИНАЛЬНОЕ ПОЗДРАВЛЕНИЕ И ФУТЕР ВНУТРИ ЗОНЫ bg3.jpeg */
 .greeting {
   position: relative;
+  z-index: 2;
   text-align: center;
-  padding: 90px 20px 115px;
-  background-color: #140905;
-  background-image:
-    linear-gradient(180deg, #140905 0%, rgba(20, 9, 5, 0.55) 45%, rgba(20, 9, 5, 0.72) 100%),
-    url("assets/background-2027.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center 94%;
+  padding: 78px 20px 84px;
+  background: linear-gradient(180deg, rgba(20, 9, 5, 0) 0%, rgba(20, 9, 5, 0.45) 45%, rgba(15, 6, 3, 0.78) 100%);
 }
 
 .greeting h2 {
   font: italic clamp(34px, 5vw, 54px)/1.1 var(--serif);
   margin: 10px 0 14px;
   color: #fff3de;
-  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.85);
 }
 
 .greeting p {
@@ -611,18 +673,20 @@ h1 {
 }
 
 footer {
+  position: relative;
+  z-index: 2;
   text-align: center;
   padding: 18px;
   color: #cfa978;
-  background: #0f0603;
-  border-top: 1px solid rgba(226, 189, 130, 0.15);
+  background: rgba(15, 6, 3, 0.78);
+  border-top: 1px solid rgba(226, 189, 130, 0.16);
   font-size: 10px;
   letter-spacing: 0.14em;
 }
 
 /* ПЛАНШЕТЫ И НЕБОЛЬШИЕ НОУТБУКИ */
 @media (max-width: 960px) {
-  .hero-stage {
+  .zone-hero {
     background-position: 18% 8%;
   }
   .hero-copy {
@@ -664,13 +728,22 @@ footer {
     letter-spacing: 0.08em;
   }
 
-  /* На телефоне портрет сверху по центру, текст и кнопка аккуратно внизу */
-  .hero-stage {
+  .zone-hero {
     background-image:
       linear-gradient(180deg, rgba(16, 7, 4, 0.58) 0%, rgba(16, 7, 4, 0.04) 24%, rgba(16, 7, 4, 0.12) 48%, rgba(20, 9, 5, 0.92) 74%, #140905 100%),
-      url("assets/background-2027.jpg");
+      url("assets/bg1.jpeg");
     background-size: 145% auto;
     background-position: center 4%;
+  }
+
+  .zone-mid {
+    background-size: cover;
+    background-position: center top;
+  }
+
+  .zone-end {
+    background-size: cover;
+    background-position: center bottom;
   }
 
   .hero {
@@ -717,7 +790,7 @@ footer {
 
   .portals {
     gap: 8px;
-    padding-bottom: 28px;
+    padding-bottom: 32px;
   }
 
   .portal {
@@ -741,7 +814,7 @@ footer {
   }
 
   .section {
-    padding: 48px 0;
+    padding: 50px 0;
   }
 
   .intro {
@@ -773,16 +846,14 @@ footer {
   }
 
   .greeting {
-    padding: 64px 20px 84px;
-    background-size: 150% auto;
-    background-position: center bottom;
+    padding: 64px 20px 72px;
   }
 }
 </style>
 </head>
 <body>
 <div class="site-shell" id="top">
-  <div class="hero-stage">
+  <div class="zone-hero">
     <header class="topbar">
       <a class="brand" href="#top">✦ DIANA SHIKHOVA</a>
       <nav class="nav">
@@ -825,185 +896,189 @@ footer {
   </div>
 
   <main>
-    <section class="section" id="happy">
-      <div class="container">
-        <div class="section-heading">
-          <div class="ornament">✦</div>
-          <h2>СЧАСТЛИВЫЙ 2027</h2>
-          <p>Оставь прошлое. Выбери счастье. Войди в новый год с силой и намерением.</p>
-        </div>
-        <p class="intro">Создай пространство для нового: освободи себя от груза прошлого, настройся на желаемое и вспомни о собственной силе.</p>
-        <div class="story-track" id="happy-track">
-          <article class="story-card">
-            <div class="story-image"><img src="assets/05.jpg" alt="Завершение года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/06.jpg" alt="Настройка на счастливый год" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-аффирмация для внутреннего настроя на счастливый 2027.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/07.jpg" alt="Настройка на Силу и Волю" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">03</span><h3>Настройка на Силу и Волю</h3><p>Медитация на архетип Силы, внутреннюю опору и способность выбирать свой путь.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/08.jpg" alt="Энергии 2027 года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">04</span><h3>Энергии 2027 года</h3><p>Медитация соединения с архетипом Силы и энергиями нового года.</p></div>
-          </article>
-        </div>
-        <div class="slider-controls">
-          <button class="slider-arrow" data-track="happy-track" data-dir="-1" aria-label="Назад">←</button>
-          <div class="dots" data-dots="happy-track"></div>
-          <button class="slider-arrow" data-track="happy-track" data-dir="1" aria-label="Вперёд">→</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="love">
-      <div class="container">
-        <div class="section-heading">
-          <div class="ornament">♡</div>
-          <h2>КОД ЛЮБВИ</h2>
-          <p>Раскрой сценарии любви и открой новые возможности в отношениях.</p>
-        </div>
-        <p class="intro">Три направления, которые помогут по-новому взглянуть на свои чувства, отношения и собственные сценарии любви.</p>
-        <div class="story-track" id="love-track">
-          <article class="story-card">
-            <div class="story-image"><img src="assets/09.jpg" alt="Антилюбовь" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Исследуй сценарии боли, зависимости и повторяющихся отношений.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/10.jpg" alt="Оковы сердца" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Посмотри, что удерживает сердце в прошлом и мешает двигаться дальше.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/11.jpg" alt="Коробочка любви" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Практики и идеи для того, чтобы открываться любви и новым чувствам.</p></div>
-          </article>
-        </div>
-        <div class="slider-controls">
-          <button class="slider-arrow" data-track="love-track" data-dir="-1" aria-label="Назад">←</button>
-          <div class="dots" data-dots="love-track"></div>
-          <button class="slider-arrow" data-track="love-track" data-dir="1" aria-label="Вперёд">→</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="pricing" id="prices">
-      <div class="container">
-        <div class="section-heading">
-          <div class="ornament">✦</div>
-          <h2>ВЫБЕРИ СВОЙ ПУТЬ</h2>
-          <p>Три возможности войти в новый год.</p>
-        </div>
-        <div class="price-grid">
-          <article class="price-card">
-            <div>
-              <h3>СЧАСТЛИВЫЙ 2027</h3>
-              <p>Четыре практики для нового начала.</p>
-            </div>
-            <div>
-              <div class="old-price">50 000 ₸</div>
-              <div class="new-price">5 000 ₸</div>
-              <a class="button" href="#buy-happy">Забрать свой 2027</a>
-            </div>
-          </article>
-          <article class="price-card">
-            <div>
-              <h3>КОД ЛЮБВИ</h3>
-              <p>Три продукта о любви и отношениях.</p>
-            </div>
-            <div>
-              <div class="old-price">50 000 ₸</div>
-              <div class="new-price">5 000 ₸</div>
-              <a class="button" href="#buy-love">Открыть код любви</a>
-            </div>
-          </article>
-          <article class="price-card featured">
-            <span class="ribbon">Комплект</span>
-            <div>
-              <h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3>
-              <p>Оба направления в одном комплекте.</p>
-            </div>
-            <div>
-              <div class="old-price">50 000 ₸</div>
-              <div class="new-price">5 000 ₸</div>
-              <a class="button" href="#buy-bundle">Забрать всё ✦</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-heading">
-          <div class="ornament">✧</div>
-          <h2>КОНТАКТ</h2>
-          <p>Вернись в тело. Пробуди желание. Ощути свою силу.</p>
-        </div>
-        <p class="intro">Пять дней, чтобы восстановить связь с собой, разрешить себе хотеть, чувствовать и действовать из собственной силы.</p>
-        <div class="story-track" id="contact-track">
-          <article class="story-card">
-            <div class="story-image"><img src="assets/12.jpg" alt="Контакт с телом" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">01</span><h3>Контакт с телом</h3><p>Вернуть чувствование, расслабиться, выйти из головы и наладить связь с собой.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/13.jpg" alt="Контакт с желанием" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">02</span><h3>Контакт с желанием</h3><p>Разрешить себе хотеть. Включение Венеры через тело, пробуждение удовольствия.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/14.jpg" alt="Контакт с Тенью" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">03</span><h3>Контакт с Тенью</h3><p>Встретиться с Лилит, прикоснуться к себе. Письмо Тени.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/15.jpg" alt="Контакт с сексуальной энергией" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">04</span><h3>Контакт с сексуальной энергией</h3><p>Вернуть силу таза, страсть и желание творить. Активация сакральной чакры.</p></div>
-          </article>
-          <article class="story-card">
-            <div class="story-image"><img src="assets/16.jpg" alt="Контакт с Силой" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
-            <div class="story-body"><span class="story-index">05</span><h3>Контакт с Силой</h3><p>Практика для Асцендента и фиксация нового состояния.</p></div>
-          </article>
-        </div>
-        <div class="slider-controls">
-          <button class="slider-arrow" data-track="contact-track" data-dir="-1" aria-label="Назад">←</button>
-          <div class="dots" data-dots="contact-track"></div>
-          <button class="slider-arrow" data-track="contact-track" data-dir="1" aria-label="Вперёд">→</button>
-        </div>
-        <div class="contact-band">
-          <div>
-            <h3>ПРОГРАММА «КОНТАКТ»</h3>
-            <p>Пять дней возвращения к телу, желаниям и собственной силе.</p>
+    <div class="zone-mid">
+      <section class="section" id="happy">
+        <div class="container">
+          <div class="section-heading">
+            <div class="ornament">✦</div>
+            <h2>СЧАСТЛИВЫЙ 2027</h2>
+            <p>Оставь прошлое. Выбери счастье. Войди в новый год с силой и намерением.</p>
           </div>
-          <div class="contact-days">
-            <span>День 1 — Тело</span>
-            <span>День 2 — Желание</span>
-            <span>День 3 — Тень</span>
-            <span>День 4 — Сексуальная энергия</span>
-            <span>День 5 — Сила</span>
+          <p class="intro">Создай пространство для нового: освободи себя от груза прошлого, настройся на желаемое и вспомни о собственной силе.</p>
+          <div class="story-track" id="happy-track">
+            <article class="story-card">
+              <div class="story-image"><img src="assets/05.jpg" alt="Завершение года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/06.jpg" alt="Настройка на счастливый год" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-аффирмация для внутреннего настроя на счастливый 2027.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/07.jpg" alt="Настройка на Силу и Волю" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">03</span><h3>Настройка на Силу и Волю</h3><p>Медитация на архетип Силы, внутреннюю опору и способность выбирать свой путь.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/08.jpg" alt="Энергии 2027 года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">04</span><h3>Энергии 2027 года</h3><p>Медитация соединения с архетипом Силы и энергиями нового года.</p></div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-arrow" data-track="happy-track" data-dir="-1" aria-label="Назад">←</button>
+            <div class="dots" data-dots="happy-track"></div>
+            <button class="slider-arrow" data-track="happy-track" data-dir="1" aria-label="Вперёд">→</button>
           </div>
         </div>
-        <div class="contact-price">
-          <article class="price-card featured">
-            <h3>ПРОГРАММА «КОНТАКТ»</h3>
-            <p>Пять дней возвращения к себе.</p>
-            <div class="old-price">50 000 ₸</div>
-            <div class="new-price">5 000 ₸</div>
-            <a class="button" href="#buy-contact">РАСКРЫТЬ КОНТАКТ ✦</a>
-          </article>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="greeting">
-      <div class="eyebrow">С теплом, Диана</div>
-      <h2>С Новым 2027 годом!</h2>
-      <p>Пусть этот год станет годом твоей силы, любви, радости и исполнения желаний.</p>
-      <div class="heart">♡</div>
-    </section>
+      <section class="section" id="love">
+        <div class="container">
+          <div class="section-heading">
+            <div class="ornament">♡</div>
+            <h2>КОД ЛЮБВИ</h2>
+            <p>Раскрой сценарии любви и открой новые возможности в отношениях.</p>
+          </div>
+          <p class="intro">Три направления, которые помогут по-новому взглянуть на свои чувства, отношения и собственные сценарии любви.</p>
+          <div class="story-track" id="love-track">
+            <article class="story-card">
+              <div class="story-image"><img src="assets/09.jpg" alt="Антилюбовь" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Исследуй сценарии боли, зависимости и повторяющихся отношений.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/10.jpg" alt="Оковы сердца" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Посмотри, что удерживает сердце в прошлом и мешает двигаться дальше.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/11.jpg" alt="Коробочка любви" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Практики и идеи для того, чтобы открываться любви и новым чувствам.</p></div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-arrow" data-track="love-track" data-dir="-1" aria-label="Назад">←</button>
+            <div class="dots" data-dots="love-track"></div>
+            <button class="slider-arrow" data-track="love-track" data-dir="1" aria-label="Вперёд">→</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing" id="prices">
+        <div class="container">
+          <div class="section-heading">
+            <div class="ornament">✦</div>
+            <h2>ВЫБЕРИ СВОЙ ПУТЬ</h2>
+            <p>Три возможности войти в новый год.</p>
+          </div>
+          <div class="price-grid">
+            <article class="price-card">
+              <div>
+                <h3>СЧАСТЛИВЫЙ 2027</h3>
+                <p>Четыре практики для нового начала.</p>
+              </div>
+              <div>
+                <div class="old-price">50 000 ₸</div>
+                <div class="new-price">5 000 ₸</div>
+                <a class="button" href="#buy-happy">Забрать свой 2027</a>
+              </div>
+            </article>
+            <article class="price-card">
+              <div>
+                <h3>КОД ЛЮБВИ</h3>
+                <p>Три продукта о любви и отношениях.</p>
+              </div>
+              <div>
+                <div class="old-price">50 000 ₸</div>
+                <div class="new-price">5 000 ₸</div>
+                <a class="button" href="#buy-love">Открыть код любви</a>
+              </div>
+            </article>
+            <article class="price-card featured">
+              <span class="ribbon">Комплект</span>
+              <div>
+                <h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3>
+                <p>Оба направления в одном комплекте.</p>
+              </div>
+              <div>
+                <div class="old-price">50 000 ₸</div>
+                <div class="new-price">5 000 ₸</div>
+                <a class="button" href="#buy-bundle">Забрать всё ✦</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="zone-end">
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-heading">
+            <div class="ornament">✧</div>
+            <h2>КОНТАКТ</h2>
+            <p>Вернись в тело. Пробуди желание. Ощути свою силу.</p>
+          </div>
+          <p class="intro">Пять дней, чтобы восстановить связь с собой, разрешить себе хотеть, чувствовать и действовать из собственной силы.</p>
+          <div class="story-track" id="contact-track">
+            <article class="story-card">
+              <div class="story-image"><img src="assets/12.jpg" alt="Контакт с телом" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">01</span><h3>Контакт с телом</h3><p>Вернуть чувствование, расслабиться, выйти из головы и наладить связь с собой.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/13.jpg" alt="Контакт с желанием" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">02</span><h3>Контакт с желанием</h3><p>Разрешить себе хотеть. Включение Венеры через тело, пробуждение удовольствия.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/14.jpg" alt="Контакт с Тенью" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">03</span><h3>Контакт с Тенью</h3><p>Встретиться с Лилит, прикоснуться к себе. Письмо Тени.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/15.jpg" alt="Контакт с сексуальной энергией" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">04</span><h3>Контакт с сексуальной энергией</h3><p>Вернуть силу таза, страсть и желание творить. Активация сакральной чакры.</p></div>
+            </article>
+            <article class="story-card">
+              <div class="story-image"><img src="assets/16.jpg" alt="Контакт с Силой" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div>
+              <div class="story-body"><span class="story-index">05</span><h3>Контакт с Силой</h3><p>Практика для Асцендента и фиксация нового состояния.</p></div>
+            </article>
+          </div>
+          <div class="slider-controls">
+            <button class="slider-arrow" data-track="contact-track" data-dir="-1" aria-label="Назад">←</button>
+            <div class="dots" data-dots="contact-track"></div>
+            <button class="slider-arrow" data-track="contact-track" data-dir="1" aria-label="Вперёд">→</button>
+          </div>
+          <div class="contact-band">
+            <div>
+              <h3>ПРОГРАММА «КОНТАКТ»</h3>
+              <p>Пять дней возвращения к телу, желаниям и собственной силе.</p>
+            </div>
+            <div class="contact-days">
+              <span>День 1 — Тело</span>
+              <span>День 2 — Желание</span>
+              <span>День 3 — Тень</span>
+              <span>День 4 — Сексуальная энергия</span>
+              <span>День 5 — Сила</span>
+            </div>
+          </div>
+          <div class="contact-price">
+            <article class="price-card featured">
+              <h3>ПРОГРАММА «КОНТАКТ»</h3>
+              <p>Пять дней возвращения к себе.</p>
+              <div class="old-price">50 000 ₸</div>
+              <div class="new-price">5 000 ₸</div>
+              <a class="button" href="#buy-contact">РАСКРЫТЬ КОНТАКТ ✦</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="greeting">
+        <div class="eyebrow">С теплом, Диана</div>
+        <h2>С Новым 2027 годом!</h2>
+        <p>Пусть этот год станет годом твоей силы, любви, радости и исполнения желаний.</p>
+        <div class="heart">♡</div>
+      </section>
+
+      <footer>© DIANA SHIKHOVA · 2027</footer>
+    </div>
   </main>
-
-  <footer>© DIANA SHIKHOVA · 2027</footer>
 </div>
 
 <script>
