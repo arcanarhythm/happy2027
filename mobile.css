@@ -1,12 +1,15 @@
 .container{width:calc(100% - 28px)}
 .topbar{width:calc(100% - 28px);padding:14px 0 10px}
 .brand{font-size:13px;letter-spacing:.06em}
-.nav{gap:12px;font-size:9.5px;letter-spacing:.08em}
+.nav{gap:14px;font-size:9.5px;letter-spacing:.08em}
+
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus,button:focus{outline:none}
 
 .zone-hero{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,rgba(16,7,4,.42) 0%,rgba(16,7,4,0) 20%,rgba(16,7,4,.08) 52%,rgba(20,9,5,.86) 80%,#140905 100%),
+    linear-gradient(180deg,rgba(16,7,4,.38) 0%,rgba(16,7,4,0) 22%,rgba(16,7,4,.06) 54%,rgba(20,9,5,.72) 86%,#140905 100%),
     url("assets/bgm1.jpeg");
   background-repeat:no-repeat;
   background-size:100% auto;
@@ -16,17 +19,18 @@
 .zone-mid{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,#140905 0%,rgba(20,9,5,.16) 10%,rgba(20,9,5,.26) 50%,rgba(20,9,5,.22) 88%,#140905 100%),
+    linear-gradient(180deg,rgba(20,9,5,.65) 0%,rgba(20,9,5,.14) 12%,rgba(20,9,5,.18) 50%,rgba(20,9,5,.18) 88%,rgba(20,9,5,.72) 100%),
+    url("assets/bgm2.jpeg"),
     url("assets/bgm3.jpeg");
-  background-repeat:no-repeat;
-  background-size:100% auto;
-  background-position:center top;
+  background-repeat:no-repeat,no-repeat,no-repeat;
+  background-size:cover,100% auto,100% auto;
+  background-position:center center,center top,center bottom;
 }
 
 .zone-end{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,#140905 0%,rgba(20,9,5,.18) 10%,rgba(20,9,5,.32) 55%,rgba(20,9,5,.20) 88%,rgba(15,6,3,.68) 100%),
+    linear-gradient(180deg,rgba(20,9,5,.72) 0%,rgba(20,9,5,.16) 12%,rgba(20,9,5,.26) 55%,rgba(20,9,5,.18) 88%,rgba(15,6,3,.64) 100%),
     url("assets/bgm3.jpeg");
   background-repeat:no-repeat;
   background-size:100% auto;
@@ -44,7 +48,6 @@ h1{font-size:clamp(34px,10.5vw,48px);line-height:1.02;margin:10px 0}
 .hero-subtitle{font-size:17px;margin-bottom:8px}
 .hero-text{font-size:12.5px;margin-bottom:18px;max-width:310px}
 .button{width:100%;max-width:300px;min-height:46px}
-.scroll-note{margin-top:12px}
 
 .portals{gap:8px;padding-bottom:32px}
 .portal{min-height:112px;padding:12px 6px;border-radius:12px 12px 22px 22px}
