@@ -1,15 +1,12 @@
 .container{width:calc(100% - 28px)}
 .topbar{width:calc(100% - 28px);padding:14px 0 10px}
 .brand{font-size:13px;letter-spacing:.06em}
-.nav{gap:14px;font-size:9.5px;letter-spacing:.08em}
-
-a,button{-webkit-tap-highlight-color:transparent;user-select:none}
-a:focus,button:focus,a:active,button:active{outline:none;background-color:transparent}
+.nav{gap:12px;font-size:9.5px;letter-spacing:.08em}
 
 .zone-hero{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,rgba(16,7,4,.38) 0%,rgba(16,7,4,0) 22%,rgba(16,7,4,.06) 54%,rgba(20,9,5,.72) 86%,#140905 100%),
+    linear-gradient(180deg,rgba(16,7,4,.42) 0%,rgba(16,7,4,0) 20%,rgba(16,7,4,.08) 52%,rgba(20,9,5,.86) 80%,#140905 100%),
     url("assets/bgm1.jpeg");
   background-repeat:no-repeat;
   background-size:100% auto;
@@ -19,7 +16,7 @@ a:focus,button:focus,a:active,button:active{outline:none;background-color:transp
 .zone-mid{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,rgba(20,9,5,.65) 0%,rgba(20,9,5,.14) 12%,rgba(20,9,5,.18) 50%,rgba(20,9,5,.18) 88%,rgba(20,9,5,.72) 100%),
+    linear-gradient(180deg,#140905 0%,rgba(20,9,5,.16) 10%,rgba(20,9,5,.26) 50%,rgba(20,9,5,.22) 88%,#140905 100%),
     url("assets/bgm3.jpeg");
   background-repeat:no-repeat;
   background-size:100% auto;
@@ -29,7 +26,7 @@ a:focus,button:focus,a:active,button:active{outline:none;background-color:transp
 .zone-end{
   background-color:#140905;
   background-image:
-    linear-gradient(180deg,rgba(20,9,5,.72) 0%,rgba(20,9,5,.16) 12%,rgba(20,9,5,.26) 55%,rgba(20,9,5,.18) 88%,rgba(15,6,3,.64) 100%),
+    linear-gradient(180deg,#140905 0%,rgba(20,9,5,.18) 10%,rgba(20,9,5,.32) 55%,rgba(20,9,5,.20) 88%,rgba(15,6,3,.68) 100%),
     url("assets/bgm3.jpeg");
   background-repeat:no-repeat;
   background-size:100% auto;
@@ -46,43 +43,23 @@ a:focus,button:focus,a:active,button:active{outline:none;background-color:transp
 h1{font-size:clamp(34px,10.5vw,48px);line-height:1.02;margin:10px 0}
 .hero-subtitle{font-size:17px;margin-bottom:8px}
 .hero-text{font-size:12.5px;margin-bottom:18px;max-width:310px}
-.button{
-  width:100%;max-width:300px;min-height:46px;
-  background:linear-gradient(135deg,#6e1f19,#3d0e0b);
-  box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,195,.16);
-}
+.button{width:100%;max-width:300px;min-height:46px}
+.scroll-note{margin-top:12px}
 
-.portals{grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:32px}
+.portals{gap:8px;padding-bottom:32px}
 .portal{min-height:112px;padding:12px 6px;border-radius:12px 12px 22px 22px}
-.portal strong{font-size:14px;margin:5px 0 0}
+.portal strong{font-size:14px;margin:5px 0}
 .portal-number{font-size:12px}
+.portal small{font-size:7.5px;letter-spacing:.05em}
 
 .section{padding:50px 0}
 .intro{font-size:16px;margin-bottom:24px}
-
-/* Слайды: возвращаем горизонтальную ленту и компактную высоту плашек */
-.story-track{
-  display:grid;
-  grid-auto-flow:column;
-  grid-auto-columns:78%;
-  gap:12px;
-  overflow-x:auto;
-  scroll-snap-type:x mandatory;
-  align-items:stretch;
-}
-.story-card{
-  min-height:335px;
-  height:100%;
-}
-.story-image{height:185px;flex:0 0 185px}
-.story-body{padding:12px 14px 16px;display:flex;flex-direction:column;justify-content:flex-start}
-.story-body h3{font-size:18px;margin:4px 0 7px}
-.story-body p{font-size:11.5px;line-height:1.45}
+.story-track{grid-auto-columns:78%;gap:12px}
+.story-image{height:185px}
+.story-card{min-height:325px}
 
 .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
 .price-card h3,.price-card p{min-height:0}
-.old-price{font-size:13px}
-.new-price{font-size:22px;margin:2px 0 14px}
 
 .contact-band{grid-template-columns:1fr;padding:18px;gap:16px}
 .contact-days{grid-template-columns:1fr}
