@@ -3,8 +3,8 @@
 .brand{font-size:13px;letter-spacing:.06em}
 .nav{gap:14px;font-size:9.5px;letter-spacing:.08em}
 
-a,button{-webkit-tap-highlight-color:transparent}
-a:focus,button:focus{outline:none}
+a,button{-webkit-tap-highlight-color:transparent;user-select:none}
+a:focus,button:focus,a:active,button:active{outline:none;background-color:transparent}
 
 .zone-hero{
   background-color:#140905;
@@ -47,13 +47,16 @@ a:focus,button:focus{outline:none}
 h1{font-size:clamp(34px,10.5vw,48px);line-height:1.02;margin:10px 0}
 .hero-subtitle{font-size:17px;margin-bottom:8px}
 .hero-text{font-size:12.5px;margin-bottom:18px;max-width:310px}
-.button{width:100%;max-width:300px;min-height:46px}
+.button{
+  width:100%;max-width:300px;min-height:46px;
+  background:linear-gradient(135deg,#6e1f19,#3d0e0b);
+  box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,235,195,.16);
+}
 
 .portals{gap:8px;padding-bottom:32px}
-.portal{min-height:112px;padding:12px 6px;border-radius:12px 12px 22px 22px}
-.portal strong{font-size:14px;margin:5px 0}
+.portal{min-height:98px;padding:12px 6px;border-radius:12px 12px 22px 22px}
+.portal strong{font-size:14px;margin:5px 0 0}
 .portal-number{font-size:12px}
-.portal small{font-size:7.5px;letter-spacing:.05em}
 
 .section{padding:50px 0}
 .intro{font-size:16px;margin-bottom:24px}
@@ -63,6 +66,8 @@ h1{font-size:clamp(34px,10.5vw,48px);line-height:1.02;margin:10px 0}
 
 .price-grid{grid-template-columns:1fr;max-width:460px;margin-inline:auto}
 .price-card h3,.price-card p{min-height:0}
+.old-price{font-size:13px}
+.new-price{font-size:22px;margin:2px 0 14px}
 
 .contact-band{grid-template-columns:1fr;padding:18px;gap:16px}
 .contact-days{grid-template-columns:1fr}
