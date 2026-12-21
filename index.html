@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#140905">
-<title>Счастливый 2027 — Диана</title>
+<title>Счастливый 2027 — Arcana Rhythm</title>
 <style>
 :root{
   --bg:#140905;
@@ -17,11 +17,12 @@
   --serif:Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--light);font:15px/1.55 var(--sans);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a:focus,button:focus{outline:none}
+button{font:inherit;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 .site-shell{min-height:100vh;position:relative;background:var(--bg)}
 .container{width:min(1160px,calc(100% - 44px));margin:0 auto;position:relative;z-index:2}
@@ -75,22 +76,26 @@ h1{font-size:clamp(38px,4.5vw,62px);line-height:1.02;margin:16px 0;color:#fff3de
   background:linear-gradient(135deg,var(--wine),var(--wine-dark));
   box-shadow:0 8px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,235,195,.25);
   font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  transition:.2s;cursor:pointer;
+  transition:.2s;cursor:pointer;user-select:none;
 }
 .button:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.scroll-note{display:block;margin-top:14px;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.88}
+.button:active{transform:scale(0.98)}
+.button.is-disabled,.button[aria-disabled="true"]{
+  opacity:.52;cursor:default;pointer-events:none;filter:grayscale(.25);
+  background:linear-gradient(135deg,#3d231c,#24130f);
+  border-color:rgba(226,189,130,.35);
+}
 
 .portals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:3;padding-bottom:56px}
 .portal{
-  min-height:148px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  min-height:132px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   padding:20px 14px;border:1px solid rgba(226,189,130,.65);border-radius:16px 16px 32px 32px;
   background:linear-gradient(180deg,rgba(39,21,12,.72),rgba(20,10,6,.90));
-  backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:.22s;
+  backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:.22s;user-select:none;
 }
 .portal:hover{transform:translateY(-4px);border-color:var(--gold-bright)}
 .portal-number{font:15px var(--serif);color:var(--gold)}
-.portal strong{font:23px/1.12 var(--serif);font-weight:400;margin:8px 0;color:#fff3de}
-.portal small{font-size:9px;letter-spacing:.14em;color:var(--gold)}
+.portal strong{font:23px/1.12 var(--serif);font-weight:400;margin:8px 0 0;color:#fff3de}
 
 /* 2. СЧАСТЛИВЫЙ 2027 + КОД ЛЮБВИ + ЦЕНЫ (bg2.jpeg) */
 .zone-mid{
@@ -177,8 +182,8 @@ h1{font-size:clamp(38px,4.5vw,62px);line-height:1.02;margin:16px 0;color:#fff3de
 .price-card.featured{border-color:var(--gold-bright);box-shadow:0 0 32px rgba(226,189,130,.2)}
 .price-card h3{font-size:23px;line-height:1.15;margin:0 0 9px;min-height:52px;display:flex;align-items:center;justify-content:center}
 .price-card p{font-size:12px;color:#ddc3a0;min-height:36px;margin:0 0 14px}
-.old-price{font:17px var(--serif);color:#b89b7c;text-decoration:line-through}
-.new-price{font:35px var(--serif);color:var(--gold-bright);margin:2px 0 18px}
+.old-price{font:16px var(--serif);color:#b89b7c;text-decoration:line-through}
+.new-price{font:26px var(--serif);color:var(--gold-bright);margin:4px 0 18px;line-height:1.2}
 .price-card .button{width:100%;padding-inline:12px}
 .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 15px;border-radius:20px;background:var(--gold);color:#241208;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 
@@ -211,14 +216,12 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
   .price-card h3,.price-card p{min-height:0}
 }
 
-/* =========================================================
-   МОБИЛЬНАЯ ВЕРСИЯ (bgm1.jpeg, bgm3.jpeg, bgm3.jpeg)
-   ========================================================= */
+/* МОБИЛЬНАЯ ВЕРСИЯ (bgm1.jpeg, bgm3.jpeg) */
 @media (max-width:640px){
   .container{width:calc(100% - 28px);max-width:100%}
   .topbar{width:calc(100% - 28px);padding:14px 0 10px}
   .brand{font-size:12.5px;letter-spacing:.05em}
-  .nav{gap:10px;font-size:9px;letter-spacing:.06em}
+  .nav{gap:14px;font-size:10px;letter-spacing:.08em}
 
   .zone-hero{
     background-color:#140905;
@@ -261,13 +264,11 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
   .hero-subtitle{font-size:16px;margin-bottom:8px}
   .hero-text{font-size:12.5px;margin-bottom:18px;max-width:100%}
   .button{width:100%;max-width:300px;min-height:46px}
-  .scroll-note{margin-top:12px}
 
   .portals{gap:8px;padding-bottom:32px}
-  .portal{min-height:112px;padding:12px 6px;border-radius:12px 12px 22px 22px}
-  .portal strong{font-size:13.5px;margin:5px 0}
+  .portal{min-height:96px;padding:12px 6px;border-radius:12px 12px 22px 22px}
+  .portal strong{font-size:13.5px;margin:5px 0 0}
   .portal-number{font-size:12px}
-  .portal small{font-size:7.5px;letter-spacing:.04em}
 
   .section{padding:50px 0}
   .section-heading h2{font-size:clamp(28px,8vw,38px)}
@@ -289,11 +290,10 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
 <div class="site-shell" id="top">
   <div class="zone-hero">
     <header class="topbar">
-      <a class="brand" href="#top">✦ DIANA SHIKHOVA</a>
+      <a class="brand" href="#top">ARCANA RHYTHM</a>
       <nav class="nav">
-        <a href="#projects">Проекты</a>
-        <a href="#contact">Контакт</a>
-        <a href="#prices">Стоимость</a>
+        <a href="#projects">ПРОЕКТЫ</a>
+        <a href="#prices">ПОДАРОК</a>
       </nav>
     </header>
 
@@ -303,17 +303,16 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
           <div class="eyebrow">Новогодний магический портал</div>
           <h1>ТВОЙ<br>СЧАСТЛИВЫЙ<br>2027</h1>
           <div class="hero-subtitle">Год, в котором ты выбираешь себя</div>
-          <p class="hero-text">Отпусти старое. Верни себе силу. Открой новые сценарии любви и жизни.</p>
-          <a class="button" href="#projects">Схватить удачу 2027 ✦</a>
-          <span class="scroll-note">Прокрути вниз</span>
+          <p class="hero-text">Отпусти старое. Верни себе силу. Откройся миру</p>
+          <a class="button" href="#happy">Схватить удачу 2027 ✦</a>
         </div>
       </div>
     </section>
 
     <div class="container portals" id="projects">
-      <a class="portal" href="#happy"><span class="portal-number">01</span><strong>СЧАСТЛИВЫЙ<br>2027</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
-      <a class="portal" href="#love"><span class="portal-number">02</span><strong>КОД<br>ЛЮБВИ</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
-      <a class="portal" href="#contact"><span class="portal-number">03</span><strong>КОНТАКТ</strong><small>ОТКРЫТЬ ПРОЕКТ →</small></a>
+      <a class="portal" href="#happy"><span class="portal-number">01</span><strong>СЧАСТЛИВЫЙ<br>2027</strong></a>
+      <a class="portal" href="#love"><span class="portal-number">02</span><strong>КОД<br>ЛЮБВИ</strong></a>
+      <a class="portal" href="#contact"><span class="portal-number">03</span><strong>КОНТАКТ</strong></a>
     </div>
   </div>
 
@@ -321,13 +320,13 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
     <div class="zone-mid">
       <section class="section" id="happy">
         <div class="container">
-          <div class="section-heading"><div class="ornament">✦</div><h2>СЧАСТЛИВЫЙ 2027</h2><p>Оставь прошлое. Выбери счастье. Войди в новый год с силой и намерением.</p></div>
+          <div class="section-heading"><div class="ornament">✦</div><h2>СЧАСТЛИВЫЙ 2027</h2><p>Оставь прошлое. Почувствуй лёгкость. Войди в Новый год с силой и намерением</p></div>
           <p class="intro">Создай пространство для нового: освободи себя от груза прошлого, настройся на желаемое и вспомни о собственной силе.</p>
           <div class="story-track" id="happy-track">
-            <article class="story-card"><div class="story-image"><img src="assets/05.jpg" alt="Завершение года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела.</p></div></article>
-            <article class="story-card"><div class="story-image"><img src="assets/06.jpg" alt="Настройка на счастливый год" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-аффирмация для внутреннего настроя на счастливый 2027.</p></div></article>
-            <article class="story-card"><div class="story-image"><img src="assets/07.jpg" alt="Настройка на Силу и Волю" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">03</span><h3>Настройка на Силу и Волю</h3><p>Медитация на архетип Силы, внутреннюю опору и способность выбирать свой путь.</p></div></article>
-            <article class="story-card"><div class="story-image"><img src="assets/08.jpg" alt="Энергии 2027 года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">04</span><h3>Энергии 2027 года</h3><p>Медитация соединения с архетипом Силы и энергиями нового года.</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/05.jpg" alt="Завершение года" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">01</span><h3>Завершение года</h3><p>Практика освобождения от лишнего груза, чувства вины и долга за незавершённые дела. Присвоение достижений года</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/06.jpg" alt="Настройка на счастливый год" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">02</span><h3>Настройка на счастливый год</h3><p>Медитация-осознанная загрузка позитивных убеждений. Меняет состояние в моменте, имеет накопительный эффект</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/07.jpg" alt="Соединение со своими желаниями" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">03</span><h3>Соединение со своими желаниями</h3><p>Энергопрактика-настройка на желаемую реальность. Слушать каждый день или в сложные периоды</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/08.jpg" alt="Соединение с энергиями 2027" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">04</span><h3>Соединение с энергиями 2027</h3><p>Практика соединения с архетипом Силы и энергиями нового года. Усиление Воли</p></div></article>
           </div>
           <div class="slider-controls"><button class="slider-arrow" data-track="happy-track" data-dir="-1" aria-label="Назад">←</button><div class="dots" data-dots="happy-track"></div><button class="slider-arrow" data-track="happy-track" data-dir="1" aria-label="Вперёд">→</button></div>
         </div>
@@ -335,12 +334,12 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
 
       <section class="section" id="love">
         <div class="container">
-          <div class="section-heading"><div class="ornament">♡</div><h2>КОД ЛЮБВИ</h2><p>Раскрой сценарии любви и открой новые возможности в отношениях.</p></div>
-          <p class="intro">Три направления, которые помогут по-новому взглянуть на свои чувства, отношения и собственные сценарии любви.</p>
+          <div class="section-heading"><div class="ornament">♡</div><h2>КОД ЛЮБВИ</h2><p>Открой своё сердце для бо‌льшей любви - от себя, мира и людей</p></div>
+          <p class="intro">Три практики шаг за шагом вернут живое чувство любви в тело и откроют твое сердце для радости и самых тёплых отношений</p>
           <div class="story-track" id="love-track">
-            <article class="story-card"><div class="story-image"><img src="assets/09.jpg" alt="Антилюбовь" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Исследуй сценарии боли, зависимости и повторяющихся отношений.</p></div></article>
-            <article class="story-card"><div class="story-image"><img src="assets/10.jpg" alt="Оковы сердца" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Посмотри, что удерживает сердце в прошлом и мешает двигаться дальше.</p></div></article>
-            <article class="story-card"><div class="story-image"><img src="assets/11.jpg" alt="Коробочка любви" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Практики и идеи для того, чтобы открываться любви и новым чувствам.</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/09.jpg" alt="АНТИЛЮБОВЬ" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">01</span><h3>АНТИЛЮБОВЬ</h3><p>Телесная аудиопрактика проживания низких сердечных эмоций, что мешают ярче чувствовать любовь</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/10.jpg" alt="ОКОВЫ СЕРДЦА" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">02</span><h3>ОКОВЫ СЕРДЦА</h3><p>Медитация снятия энергетических блоков и наполнения тела любовью</p></div></article>
+            <article class="story-card"><div class="story-image"><img src="assets/11.jpg" alt="КОРОБОЧКА ЛЮБВИ" onload="this.parentElement.classList.add('has-img')" onerror="this.remove()"></div><div class="story-body"><span class="story-index">03</span><h3>КОРОБОЧКА ЛЮБВИ</h3><p>Медитация-погружение в воспоминания твоей души, где всё состоит из любви</p></div></article>
           </div>
           <div class="slider-controls"><button class="slider-arrow" data-track="love-track" data-dir="-1" aria-label="Назад">←</button><div class="dots" data-dots="love-track"></div><button class="slider-arrow" data-track="love-track" data-dir="1" aria-label="Вперёд">→</button></div>
         </div>
@@ -350,9 +349,9 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
         <div class="container">
           <div class="section-heading"><div class="ornament">✦</div><h2>ВЫБЕРИ СВОЙ ПУТЬ</h2><p>Три возможности войти в новый год.</p></div>
           <div class="price-grid">
-            <article class="price-card"><div><h3>СЧАСТЛИВЫЙ 2027</h3><p>Четыре практики для нового начала.</p></div><div><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-happy">Забрать свой 2027</a></div></article>
-            <article class="price-card"><div><h3>КОД ЛЮБВИ</h3><p>Три продукта о любви и отношениях.</p></div><div><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-love">Открыть код любви</a></div></article>
-            <article class="price-card featured"><span class="ribbon">Комплект</span><div><h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3><p>Оба направления в одном комплекте.</p></div><div><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-bundle">Забрать всё ✦</a></div></article>
+            <article class="price-card"><div><h3>СЧАСТЛИВЫЙ 2027</h3><p>Четыре ключа к новому началу</p></div><div><div class="old-price">85 000 ₸ / 17 000 ₽</div><div class="new-price">8 888 ₸ / 1 777 ₽</div><a class="button" href="https://t.me/arcanabeat?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9,%20%D0%94%D0%B8%D0%B0%D0%BD%D0%B0!%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%A1%D1%87%D0%B0%D1%81%D1%82%D0%BB%D0%B8%D0%B2%D1%8B%D0%B92027" target="_blank" rel="noopener noreferrer">Открыть свой 2027</a></div></article>
+            <article class="price-card"><div><h3>КОД ЛЮБВИ</h3><p>Три ключа к твоему сердцу + практика привлечения своих людей в подарок</p></div><div><div class="old-price">35 000 ₸ / 7 000 ₽</div><div class="new-price">5 555 ₸ / 1 111 ₽</div><a class="button" href="https://t.me/arcanabeat?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9,%20%D0%94%D0%B8%D0%B0%D0%BD%D0%B0!%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%A1%D1%87%D0%B0%D1%81%D1%82%D0%BB%D0%B8%D0%B2%D1%8B%D0%B92027" target="_blank" rel="noopener noreferrer">Впустить в жизнь любовь</a></div></article>
+            <article class="price-card featured"><span class="ribbon">Комплект</span><div><h3>СЧАСТЛИВЫЙ 2027<br>+ КОД ЛЮБВИ</h3><p>Подарок себе, чтобы этот год стал незабываемым</p></div><div><div class="old-price">50 000 ₸ / 18 000 ₽</div><div class="new-price">9 999 ₸ / 2 027 ₽</div><a class="button" href="https://t.me/arcanabeat?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9,%20%D0%94%D0%B8%D0%B0%D0%BD%D0%B0!%20%D0%AF%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C%20%D1%81%D0%B5%D0%B1%D0%B5%20%D0%A1%D1%87%D0%B0%D1%81%D1%82%D0%BB%D0%B8%D0%B2%D1%8B%D0%B92027" target="_blank" rel="noopener noreferrer">Забрать всё ✦</a></div></article>
           </div>
         </div>
       </section>
@@ -376,7 +375,7 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
             <div class="contact-days"><span>День 1 — Тело</span><span>День 2 — Желание</span><span>День 3 — Тень</span><span>День 4 — Сексуальная энергия</span><span>День 5 — Сила</span></div>
           </div>
           <div class="contact-price">
-            <article class="price-card featured"><h3>ПРОГРАММА «КОНТАКТ»</h3><p>Пять дней возвращения к себе.</p><div class="old-price">50 000 ₸</div><div class="new-price">5 000 ₸</div><a class="button" href="#buy-contact">РАСКРЫТЬ КОНТАКТ ✦</a></article>
+            <article class="price-card featured"><h3>ПРОГРАММА «КОНТАКТ»</h3><p>Пять дней возвращения к себе.</p><div class="old-price">144 000 ₸ / 28 880 ₽</div><div class="new-price">24 444 ₸ / 4 444 ₽</div><a class="button is-disabled" aria-disabled="true" tabindex="-1">запуск в 2027 году</a></article>
           </div>
         </div>
       </section>
@@ -388,7 +387,7 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
         <div class="heart">♡</div>
       </section>
 
-      <footer>© DIANA SHIKHOVA · 2027</footer>
+      <footer>© ARCANA RHYTHM · 2027</footer>
     </div>
   </main>
 </div>
