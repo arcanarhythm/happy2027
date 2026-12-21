@@ -34,7 +34,7 @@ img{display:block;max-width:100%}
   background-image:
     linear-gradient(90deg,rgba(16,7,4,.06) 0%,rgba(16,7,4,.18) 48%,rgba(16,7,4,.76) 73%,rgba(16,7,4,.90) 100%),
     linear-gradient(180deg,rgba(14,7,4,.52) 0%,rgba(14,7,4,.04) 22%,rgba(14,7,4,.14) 72%,rgba(20,9,5,.78) 92%,#140905 100%),
-    url("assets/bg1.jpeg");
+    url("assets/bg.webp");
   background-repeat:no-repeat;
   background-size:cover;
   background-position:22% 8%;
@@ -227,30 +227,33 @@ footer{position:relative;z-index:2;text-align:center;padding:18px;color:#cfa978;
     background-color:#140905;
     background-image:
       linear-gradient(180deg,rgba(16,7,4,.42) 0%,rgba(16,7,4,0) 20%,rgba(16,7,4,.08) 52%,rgba(20,9,5,.86) 80%,#140905 100%),
-      url("assets/bgm1.jpeg");
+      url("assets/bgm.webp");
     background-repeat:no-repeat;
     background-size:100% auto;
     background-position:center top;
   }
 
-  .zone-mid{
+  main{
+    position:relative;
     background-color:#140905;
     background-image:
-      linear-gradient(180deg,#140905 0%,rgba(20,9,5,.16) 10%,rgba(20,9,5,.26) 50%,rgba(20,9,5,.22) 88%,#140905 100%),
-      url("assets/bgm3.jpeg");
-    background-repeat:no-repeat;
-    background-size:100% auto;
-    background-position:center top;
+      linear-gradient(180deg,#140905 0%,rgba(20,9,5,.18) 3%,rgba(20,9,5,.22) 94%,rgba(15,6,3,.68) 100%),
+      url("assets/bgm2.jpeg");
+    background-repeat:no-repeat,repeat-y;
+    background-size:100% 100%,100% auto;
+    background-position:center top,center top;
   }
 
+  .zone-mid,
   .zone-end{
-    background-color:#140905;
-    background-image:
-      linear-gradient(180deg,#140905 0%,rgba(20,9,5,.18) 10%,rgba(20,9,5,.32) 55%,rgba(20,9,5,.20) 88%,rgba(15,6,3,.68) 100%),
-      url("assets/bgm3.jpeg");
-    background-repeat:no-repeat;
-    background-size:100% auto;
-    background-position:center bottom;
+    background:transparent;
+    background-image:none;
+  }
+
+  .zone-mid::before,
+  .zone-mid::after,
+  .zone-end::before{
+    display:none;
   }
 
   .hero{min-height:auto;align-items:flex-end;padding:56vw 0 24px}
